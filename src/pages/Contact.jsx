@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   Send,
@@ -11,35 +11,46 @@ import {
 import PageHead from '../components/PageHead';
 import { FadeIn } from '../components/MotionPrimitives';
 import { services } from '../data/services';
-import { siteConfig } from '../data/siteConfig';
+import { siteConfig, trackCtaClick } from '../data/siteConfig';
 
 export default function Contact() {
   const [searchParams] = useSearchParams();
   const initialService = searchParams.get('service') || '';
   const intent = searchParams.get('intent') || '';
+  const isDemoIntent = intent === 'demo';
+
+  const formStartedAtRef = useRef(null);
+  const [lastSubmittedHash, setLastSubmittedHash] = useState('');
+
+  useEffect(() => {
+    formStartedAtRef.current = Date.now();
+  }, []);
 
   const [formData, setFormData] = useState({
     name: '',
     businessName: '',
     email: '',
     phone: '',
-    serviceRequired: initialService || (intent === 'demo' ? 'WhatsApp AI Chatbot' : ''),
-    message:
-      intent === 'demo'
-        ? 'I would like to book a free demo to see how AI automation can work for my business.'
-        : '',
+    serviceRequired: initialService || (isDemoIntent ? 'Free AI Demo' : ''),
+    message: isDemoIntent
+      ? 'I would like to book a free AI demo to see how automation can work for my business.'
+      : '',
+    // Honeypot field for bot detection
+    companyWebsite: '',
   });
 
   const [errors, setErrors] = useState({});
   const [submitState, setSubmitState] = useState({
-    status: 'idle', // 'idle' | 'submitting' | 'success' | 'error' | 'unconfigured'
+    status: 'idle', // 'idle' | 'submitting' | 'success' | 'error'
     feedback: '',
   });
 
   const validate = () => {
     const nextErrors = {};
-    if (!formData.name.trim()) nextErrors.name = 'Please enter your name.';
-    if (!formData.businessName.trim()) {
+    if (!formData.name.trim() || formData.name.trim().length < 2) {
+      nextErrors.name = 'Please enter your name (at least 2 characters).';
+    }
+    if (!formData.businessName.trim() || formData.businessName.trim().length < 2) {
       nextErrors.businessName = 'Please enter your business name.';
     }
     if (!formData.email.trim()) {
@@ -48,7 +59,7 @@ export default function Contact() {
       nextErrors.email = 'Please enter a valid email address.';
     }
     if (!formData.phone.trim()) {
-      nextErrors.phone = 'Please enter your phone number.';
+      nextErrors.phone = 'Please enter your WhatsApp or phone number.';
     } else if (!/^[+\d\s()-]{7,20}$/.test(formData.phone.trim())) {
       nextErrors.phone = 'Please enter a valid phone number.';
     }
@@ -71,6 +82,8 @@ export default function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitState.status === 'submitting') return;
+
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
@@ -80,9 +93,18 @@ export default function Contact() {
     const endpoint = siteConfig.contact.formEndpoint?.trim();
     if (!endpoint) {
       setSubmitState({
-        status: 'unconfigured',
+        status: 'error',
         feedback:
-          'Form submission endpoint is not connected yet. Configure `contact.formEndpoint` in `src/data/siteConfig.js` to enable live submissions.',
+          'Form submission endpoint is not configured. Set contact.formEndpoint in src/data/siteConfig.js.',
+      });
+      return;
+    }
+
+    const payloadSignature = `${formData.email.trim().toLowerCase()}|${formData.serviceRequired}|${formData.message.trim()}`;
+    if (payloadSignature === lastSubmittedHash) {
+      setSubmitState({
+        status: 'error',
+        feedback: 'This enquiry was already submitted. Please edit your message to send another.',
       });
       return;
     }
@@ -95,30 +117,56 @@ export default function Contact() {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          businessName: formData.businessName.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          serviceRequired: formData.serviceRequired,
+          message: formData.message.trim(),
+          companyWebsite: formData.companyWebsite,
+          formStartedAt: formStartedAtRef.current,
+          intent: isDemoIntent ? 'demo' : 'general',
+        }),
       });
 
+      const data = await response.json().catch(() => ({}));
+
       if (!response.ok) {
-        throw new Error(`Submission failed with status ${response.status}`);
+        if (data?.fields) {
+          setErrors(data.fields);
+        }
+        setSubmitState({
+          status: 'error',
+          feedback:
+            data?.error ||
+            `We could not submit your request (status ${response.status}). Please try again.`,
+        });
+        return;
       }
 
+      setLastSubmittedHash(payloadSignature);
+      trackCtaClick('lead_form_submitted', formData.serviceRequired);
       setSubmitState({
         status: 'success',
-        feedback: 'Thank you. Your enquiry has been sent and we will get back to you soon.',
+        feedback:
+          'Thank you! Your enquiry has been recorded and our team will reach out shortly.',
       });
       setFormData({
         name: '',
         businessName: '',
         email: '',
         phone: '',
-        serviceRequired: '',
+        serviceRequired: isDemoIntent ? 'Free AI Demo' : '',
         message: '',
+        companyWebsite: '',
       });
+      formStartedAtRef.current = Date.now();
     } catch {
       setSubmitState({
         status: 'error',
         feedback:
-          'We could not submit your request right now. Please try again or reach out via WhatsApp.',
+          'Network error while submitting your enquiry. Please check your connection or reach out via WhatsApp.',
       });
     }
   };
@@ -143,7 +191,7 @@ export default function Contact() {
                 Contact Us
               </p>
               <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold text-white">
-                {intent === 'demo' ? 'Book a Free Demo' : 'Let’s Automate Your Workflow'}
+                {isDemoIntent ? 'Book a Free AI Demo' : 'Let’s Automate Your Workflow'}
               </h1>
               <p className="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed">
                 Tell us about your business and what you would like to automate. We will
@@ -164,6 +212,20 @@ export default function Contact() {
                 noValidate
                 className="glass-panel rounded-3xl p-7 sm:p-10 space-y-6"
               >
+                {/* Honeypot anti-spam field */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="companyWebsite">Company Website</label>
+                  <input
+                    id="companyWebsite"
+                    name="companyWebsite"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={formData.companyWebsite}
+                    onChange={handleChange}
+                  />
+                </div>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
                     <label
@@ -178,11 +240,15 @@ export default function Contact() {
                       type="text"
                       value={formData.name}
                       onChange={handleChange}
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? 'name-error' : undefined}
                       placeholder="Your full name"
                       className="w-full rounded-xl bg-slate-900/80 border border-slate-700/80 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-violet-500"
                     />
                     {errors.name && (
-                      <p className="mt-1.5 text-xs text-rose-400">{errors.name}</p>
+                      <p id="name-error" className="mt-1.5 text-xs text-rose-400">
+                        {errors.name}
+                      </p>
                     )}
                   </div>
 
@@ -199,11 +265,18 @@ export default function Contact() {
                       type="text"
                       value={formData.businessName}
                       onChange={handleChange}
+                      aria-invalid={Boolean(errors.businessName)}
+                      aria-describedby={
+                        errors.businessName ? 'businessName-error' : undefined
+                      }
                       placeholder="Your business or shop name"
                       className="w-full rounded-xl bg-slate-900/80 border border-slate-700/80 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-violet-500"
                     />
                     {errors.businessName && (
-                      <p className="mt-1.5 text-xs text-rose-400">
+                      <p
+                        id="businessName-error"
+                        className="mt-1.5 text-xs text-rose-400"
+                      >
                         {errors.businessName}
                       </p>
                     )}
@@ -224,11 +297,15 @@ export default function Contact() {
                       type="email"
                       value={formData.email}
                       onChange={handleChange}
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={errors.email ? 'email-error' : undefined}
                       placeholder="you@business.com"
                       className="w-full rounded-xl bg-slate-900/80 border border-slate-700/80 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-violet-500"
                     />
                     {errors.email && (
-                      <p className="mt-1.5 text-xs text-rose-400">{errors.email}</p>
+                      <p id="email-error" className="mt-1.5 text-xs text-rose-400">
+                        {errors.email}
+                      </p>
                     )}
                   </div>
 
@@ -270,9 +347,14 @@ export default function Contact() {
                     name="serviceRequired"
                     value={formData.serviceRequired}
                     onChange={handleChange}
+                    aria-invalid={Boolean(errors.serviceRequired)}
+                    aria-describedby={
+                      errors.serviceRequired ? 'service-error' : undefined
+                    }
                     className="w-full rounded-xl bg-slate-900/80 border border-slate-700/80 px-4 py-3 text-sm text-white focus:outline-none focus:border-violet-500"
                   >
                     <option value="">Select a service</option>
+                    <option value="Free AI Demo">Free AI Demo</option>
                     {services.map((s) => (
                       <option key={s.id} value={s.title}>
                         {s.title}
@@ -283,7 +365,7 @@ export default function Contact() {
                     </option>
                   </select>
                   {errors.serviceRequired && (
-                    <p className="mt-1.5 text-xs text-rose-400">
+                    <p id="service-error" className="mt-1.5 text-xs text-rose-400">
                       {errors.serviceRequired}
                     </p>
                   )}
@@ -302,24 +384,33 @@ export default function Contact() {
                     rows={4}
                     value={formData.message}
                     onChange={handleChange}
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={errors.message ? 'message-error' : undefined}
                     placeholder="Share a quick overview of your business and what you'd like to automate..."
                     className="w-full rounded-xl bg-slate-900/80 border border-slate-700/80 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-violet-500"
                   />
                   {errors.message && (
-                    <p className="mt-1.5 text-xs text-rose-400">{errors.message}</p>
+                    <p id="message-error" className="mt-1.5 text-xs text-rose-400">
+                      {errors.message}
+                    </p>
                   )}
                 </div>
 
                 {submitState.status === 'success' && (
-                  <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-4 flex items-start gap-3 text-sm text-emerald-300">
+                  <div
+                    role="status"
+                    className="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-4 flex items-start gap-3 text-sm text-emerald-300"
+                  >
                     <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
                     <p>{submitState.feedback}</p>
                   </div>
                 )}
 
-                {(submitState.status === 'error' ||
-                  submitState.status === 'unconfigured') && (
-                  <div className="rounded-xl bg-amber-500/10 border border-amber-500/30 p-4 flex items-start gap-3 text-sm text-amber-200">
+                {submitState.status === 'error' && (
+                  <div
+                    role="alert"
+                    className="rounded-xl bg-amber-500/10 border border-amber-500/30 p-4 flex items-start gap-3 text-sm text-amber-200"
+                  >
                     <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
                     <p>{submitState.feedback}</p>
                   </div>
@@ -355,6 +446,9 @@ export default function Contact() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackCtaClick('whatsapp_cta_click', 'Contact Page')
+                    }
                     className="mt-6 w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors"
                   >
                     <MessageCircle className="w-4 h-4" aria-hidden="true" />

@@ -152,3 +152,4 @@ export const workflowSteps = [
     description: 'The customer receives a clear confirmation and timely visit reminders.',
   },
 ];
+

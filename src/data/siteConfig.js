@@ -14,8 +14,8 @@ export const siteConfig = {
     whatsappNumber: '',
     whatsappMessage:
       'Hi, I would like to book a free demo for AI business automation.',
-    // Set your form submission endpoint (e.g. Formspree, Web3Forms, or custom API URL)
-    formEndpoint: '',
+    // Server-side proxy endpoint (forwards securely to N8N_WEBHOOK_URL)
+    formEndpoint: '/api/leads',
   },
   analytics: {
     // Enable only when a real analytics script is loaded and user consent is granted
