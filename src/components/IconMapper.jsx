@@ -9,7 +9,7 @@ import {
   Scissors,
   Store,
   Wrench,
-  Sparkles,
+  MessageSquare,
 } from 'lucide-react';
 
 const iconMap = {
@@ -25,8 +25,9 @@ const iconMap = {
   Wrench,
 };
 
-export default function IconMapper({ name, className = 'w-5 h-5' }) {
-  const IconComponent = iconMap[name] || Sparkles;
-  return <IconComponent className={className} aria-hidden="true" />;
+export default function IconMapper({ name, className = 'w-4 h-4' }) {
+  const IconComponent = iconMap[name] || MessageSquare;
+  return (
+    <IconComponent className={className} strokeWidth={1.5} aria-hidden="true" />
+  );
 }
-

@@ -85,3 +85,4 @@ See `.env.example` for placeholder values.
 - **Missing `N8N_WEBHOOK_URL`**: `/api/leads` returns `503 Service Unavailable` and the UI shows a clear configuration error instead of faking success.
 - **Webhook failure / timeout**: `/api/leads` returns `502 Bad Gateway` and displays an error alert to the visitor.
 - **Duplicate submit**: Submitting the exact same payload twice within 2 minutes is blocked on both client and server (`409 Conflict`).
+

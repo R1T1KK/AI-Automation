@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, X, ArrowRight, Cpu } from 'lucide-react';
+import { Menu, X, MessageSquareText } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
 
 const navLinks = [
@@ -18,37 +18,32 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
+      className={`sticky top-0 z-50 transition-colors duration-150 ${
         scrolled
-          ? 'bg-[#050814]/85 backdrop-blur-xl border-b border-slate-800/80 shadow-lg shadow-black/20'
-          : 'bg-[#050814]/60 backdrop-blur-md border-b border-transparent'
+          ? 'bg-[#090b10]/95 backdrop-blur-md border-b border-[#eef0f5]/8'
+          : 'bg-[#090b10] border-b border-[#eef0f5]/6'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20">
-          {/* Logo Placeholder */}
+        <div className="flex items-center justify-between h-16">
+          {/* Flat Wordmark + Mark */}
           <Link
             to="/"
-            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded-lg"
+            className="flex items-center gap-2.5 min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#34b27b] rounded-lg px-1"
           >
-            <div className="w-9 h-9 rounded-lg btn-primary-gradient flex items-center justify-center shadow-sm">
-              <Cpu className="w-5 h-5 text-white" aria-hidden="true" />
+            <div className="w-8 h-8 rounded-lg bg-[#191e2a] border border-[#eef0f5]/10 flex items-center justify-center text-[#34b27b]">
+              <MessageSquareText className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
             </div>
-            <div className="flex flex-col">
-              <span className="font-display font-bold text-base sm:text-lg tracking-tight text-white leading-none">
-                {siteConfig.agencyName}
-              </span>
-              <span className="text-[11px] text-slate-400 font-medium tracking-wide mt-0.5">
-                {siteConfig.agencyTagline}
-              </span>
-            </div>
+            <span className="font-display font-semibold text-base tracking-tight text-[#eef0f5]">
+              {siteConfig.agencyName}
+            </span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -60,10 +55,10 @@ export default function Navbar() {
                 end={item.to === '/'}
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
-                  `px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  `px-3 py-2 rounded-lg text-sm font-normal transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#34b27b] ${
                     isActive
-                      ? 'text-white bg-slate-800/70'
-                      : 'text-slate-300 hover:text-white hover:bg-slate-800/40'
+                      ? 'text-[#eef0f5] bg-[#191e2a] font-medium'
+                      : 'text-[#a3a9b8] hover:text-[#eef0f5] hover:bg-[#11141c]'
                   }`
                 }
               >
@@ -72,29 +67,28 @@ export default function Navbar() {
             ))}
           </nav>
 
-          {/* Desktop CTA */}
+          {/* Desktop Primary CTA */}
           <div className="hidden lg:flex items-center">
             <Link
               to="/contact?intent=demo"
-              className="btn-primary-gradient inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold text-white"
+              className="btn-primary inline-flex items-center justify-center px-4 h-9 rounded-lg text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#34b27b]"
             >
               Book a Free Demo
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Menu Button (44x44px touch target) */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#a3a9b8] hover:text-[#eef0f5] hover:bg-[#11141c] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#34b27b]"
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           >
             {mobileOpen ? (
-              <X className="w-6 h-6" aria-hidden="true" />
+              <X className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
             ) : (
-              <Menu className="w-6 h-6" aria-hidden="true" />
+              <Menu className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
             )}
           </button>
         </div>
@@ -102,7 +96,7 @@ export default function Navbar() {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-slate-800/80 bg-[#070b19]/95 backdrop-blur-xl">
+        <div className="lg:hidden border-t border-[#eef0f5]/8 bg-[#090b10]">
           <nav className="px-4 py-4 space-y-1" aria-label="Mobile navigation">
             {navLinks.map((item) => (
               <NavLink
@@ -111,24 +105,23 @@ export default function Navbar() {
                 end={item.to === '/'}
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
-                  `block px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                  `flex items-center min-h-[44px] px-3 rounded-lg text-sm transition-colors duration-150 ${
                     isActive
-                      ? 'text-white bg-slate-800/80 border border-slate-700/60'
-                      : 'text-slate-300 hover:text-white hover:bg-slate-800/40'
+                      ? 'text-[#eef0f5] bg-[#191e2a] font-medium'
+                      : 'text-[#a3a9b8] hover:text-[#eef0f5] hover:bg-[#11141c]'
                   }`
                 }
               >
                 {item.label}
               </NavLink>
             ))}
-            <div className="pt-3 mt-3 border-t border-slate-800/80">
+            <div className="pt-3 mt-3 border-t border-[#eef0f5]/8">
               <Link
                 to="/contact?intent=demo"
                 onClick={() => setMobileOpen(false)}
-                className="btn-primary-gradient w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg text-sm font-semibold text-white"
+                className="btn-primary w-full inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg text-sm font-medium"
               >
                 Book a Free Demo
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </div>
           </nav>

@@ -1,32 +1,32 @@
 import { Target, Compass, Cpu, Wrench } from 'lucide-react';
 import PageHead from '../components/PageHead';
 import CTA from '../components/CTA';
-import { FadeIn, StaggerGrid, StaggerItem } from '../components/MotionPrimitives';
+import { FadeIn } from '../components/MotionPrimitives';
 import { siteConfig } from '../data/siteConfig';
 
 const pillars = [
   {
-    title: 'Our Mission',
+    title: 'Our mission',
     description:
-      'To make practical AI automation accessible and reliable for local businesses—helping owners save time, respond faster to customers, and keep operations organized.',
+      'Make practical WhatsApp and booking automation accessible and reliable for local businesses—helping owners save time, reply faster, and keep operations organized.',
     icon: Target,
   },
   {
-    title: 'Our Approach',
+    title: 'Our approach',
     description:
       'We start by understanding how your business already handles enquiries, bookings, and orders, then design automation that fits your team without forcing complex software.',
     icon: Compass,
   },
   {
-    title: 'Practical AI Solutions',
+    title: 'Practical AI solutions',
     description:
-      'Instead of unnecessary complexity, we focus on proven workflows: WhatsApp AI chatbots, appointment scheduling, order capture, and clean Google Sheets CRM tracking.',
+      'Instead of unnecessary complexity, we focus on proven workflows: WhatsApp chatbots, appointment scheduling, order capture, and clean Google Sheets CRM tracking.',
     icon: Cpu,
   },
   {
-    title: 'Built for Small Businesses',
+    title: 'Built for small businesses',
     description:
-      'Restaurants, clinics, salons, retail shops, and AC service teams need systems that work reliably every day and are easy for staff to manage.',
+      'Restaurants, clinics, salons, retail shops, and AC service teams need systems that work reliably every day and are straightforward for staff to manage.',
     icon: Wrench,
   },
 ];
@@ -36,22 +36,21 @@ export default function About() {
     <>
       <PageHead
         title="About"
-        description={`Learn about ${siteConfig.agencyName}—a technology-driven AI automation service provider helping local businesses adopt practical automation.`}
+        description={`Learn about ${siteConfig.agencyName}—a technology-driven automation service provider helping local businesses adopt practical workflows.`}
       />
 
-      <section className="pt-16 pb-12 sm:pt-20 sm:pb-16 bg-subtle-grid border-b border-slate-800/60">
+      <section className="pt-14 pb-12 sm:pt-20 sm:pb-16 border-b border-[#eef0f5]/8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn>
             <div className="max-w-3xl">
-              <p className="text-xs font-semibold uppercase tracking-widest text-violet-400">
-                About Us
-              </p>
-              <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold text-white">
-                Technology-Driven Automation for Everyday Businesses
+              <p className="text-sm font-medium text-[#34b27b]">About us</p>
+              <h1 className="mt-2.5 text-3xl sm:text-5xl font-medium text-[#eef0f5]">
+                Practical automation for everyday businesses
               </h1>
-              <p className="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed">
-                {siteConfig.agencyName} is an AI automation service provider focused on helping
-                small and medium businesses adopt practical, reliable automation systems.
+              <p className="mt-4 text-base sm:text-lg text-[#a3a9b8] leading-relaxed">
+                {siteConfig.agencyName} is a technology-driven automation service provider
+                focused on helping small and medium businesses adopt reliable customer and
+                booking workflows.
               </p>
             </div>
           </FadeIn>
@@ -60,24 +59,33 @@ export default function About() {
 
       <section className="py-16 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {pillars.map((pillar) => {
-              const Icon = pillar.icon;
-              return (
-                <StaggerItem key={pillar.title}>
-                  <div className="glass-panel rounded-2xl p-7 sm:p-8 h-full">
-                    <div className="w-11 h-11 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400">
-                      <Icon className="w-5 h-5" aria-hidden="true" />
+          <FadeIn>
+            <div className="surface-card rounded-2xl divide-y divide-[#eef0f5]/8 overflow-hidden">
+              {pillars.map((pillar) => {
+                const Icon = pillar.icon;
+                return (
+                  <div
+                    key={pillar.title}
+                    className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 p-6 sm:p-8"
+                  >
+                    <div className="md:col-span-4 flex items-center gap-3">
+                      <Icon
+                        className="w-[18px] h-[18px] text-[#a3a9b8] shrink-0"
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
+                      <h2 className="text-lg font-medium text-[#eef0f5]">
+                        {pillar.title}
+                      </h2>
                     </div>
-                    <h2 className="mt-5 text-xl font-bold text-white">{pillar.title}</h2>
-                    <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+                    <p className="md:col-span-8 text-sm sm:text-base text-[#a3a9b8] leading-relaxed">
                       {pillar.description}
                     </p>
                   </div>
-                </StaggerItem>
-              );
-            })}
-          </StaggerGrid>
+                );
+              })}
+            </div>
+          </FadeIn>
         </div>
       </section>
 
@@ -85,4 +93,3 @@ export default function About() {
     </>
   );
 }
-

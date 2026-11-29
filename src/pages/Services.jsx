@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Check, ArrowRight, AlertCircle, Sparkles } from 'lucide-react';
+import { Check, ArrowRight, AlertCircle } from 'lucide-react';
 import PageHead from '../components/PageHead';
 import IconMapper from '../components/IconMapper';
 import CTA from '../components/CTA';
@@ -14,20 +14,18 @@ export default function Services() {
         description="Explore our AI automation services: WhatsApp AI Chatbots, Appointment Booking Automation, Order Management Automation, Google Sheets CRM Automation, and AI Customer Support."
       />
 
-      <section className="pt-16 pb-12 sm:pt-20 sm:pb-16 bg-subtle-grid border-b border-slate-800/60">
+      <section className="pt-14 pb-12 sm:pt-20 sm:pb-16 border-b border-[#eef0f5]/8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn>
             <div className="max-w-3xl">
-              <p className="text-xs font-semibold uppercase tracking-widest text-violet-400">
-                Our Services
-              </p>
-              <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold text-white">
-                Automation Systems Built for Everyday Operations
+              <p className="text-sm font-medium text-[#34b27b]">Our services</p>
+              <h1 className="mt-2.5 text-3xl sm:text-5xl font-medium text-[#eef0f5]">
+                Automation systems built for everyday operations
               </h1>
-              <p className="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed">
-                Each service is designed to solve a specific operational bottleneck—from
-                answering incoming WhatsApp enquiries to organizing bookings, orders, and
-                customer records.
+              <p className="mt-4 text-base sm:text-lg text-[#a3a9b8] leading-relaxed">
+                Each service solves a specific operational bottleneck—from answering
+                incoming WhatsApp enquiries to organizing bookings, orders, and customer
+                records.
               </p>
             </div>
           </FadeIn>
@@ -35,23 +33,23 @@ export default function Services() {
       </section>
 
       <section className="py-16 sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           {services.map((service, index) => (
-            <FadeIn key={service.id} delay={0.05}>
+            <FadeIn key={service.id} delay={0.04}>
               <article
                 id={service.id}
-                className="scroll-mt-24 glass-panel rounded-3xl p-7 sm:p-10 lg:p-12 border border-slate-800/80"
+                className="scroll-mt-24 surface-card rounded-2xl p-6 sm:p-8 lg:p-10"
               >
-                <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-800/80">
+                <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#eef0f5]/8">
                   <div className="flex items-center gap-3.5">
-                    <div className="w-12 h-12 rounded-xl bg-violet-500/10 border border-violet-500/25 flex items-center justify-center text-violet-400">
-                      <IconMapper name={service.iconName} className="w-6 h-6" />
+                    <div className="w-10 h-10 rounded-lg bg-[#191e2a] border border-[#eef0f5]/10 flex items-center justify-center text-[#a3a9b8]">
+                      <IconMapper name={service.iconName} className="w-[18px] h-[18px]" />
                     </div>
                     <div>
-                      <span className="text-xs font-mono text-slate-400">
-                        0{index + 1} / SERVICE
+                      <span className="font-mono text-xs text-[#7a8296] tabular-nums">
+                        Service {index + 1}
                       </span>
-                      <h2 className="text-2xl sm:text-3xl font-bold text-white">
+                      <h2 className="text-2xl sm:text-3xl font-medium text-[#eef0f5]">
                         {service.title}
                       </h2>
                     </div>
@@ -59,31 +57,30 @@ export default function Services() {
 
                   <Link
                     to={`/contact?service=${encodeURIComponent(service.title)}`}
-                    className="btn-primary-gradient inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white"
+                    className="btn-primary inline-flex items-center gap-2 px-5 min-h-[44px] rounded-lg text-sm font-medium"
                   >
                     Request {service.title}
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                   </Link>
                 </div>
 
                 {/* Problem & Solution */}
-                <div className="mt-7 grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="rounded-2xl bg-slate-900/70 border border-rose-500/20 p-6">
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-rose-300 flex items-center gap-2">
-                      <AlertCircle className="w-4 h-4" aria-hidden="true" />
-                      The Problem
+                <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="rounded-xl bg-[#0d1017] border border-[#eef0f5]/8 p-5 sm:p-6">
+                    <h3 className="text-sm font-medium text-[#e5484d] flex items-center gap-2">
+                      <AlertCircle className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                      The problem
                     </h3>
-                    <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+                    <p className="mt-2.5 text-sm sm:text-base text-[#a3a9b8] leading-relaxed">
                       {service.problem}
                     </p>
                   </div>
 
-                  <div className="rounded-2xl bg-slate-900/70 border border-violet-500/25 p-6">
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-violet-300 flex items-center gap-2">
-                      <Sparkles className="w-4 h-4" aria-hidden="true" />
-                      Our Solution
+                  <div className="rounded-xl bg-[#0d1017] border border-[#eef0f5]/8 p-5 sm:p-6">
+                    <h3 className="text-sm font-medium text-[#34b27b]">
+                      Our solution
                     </h3>
-                    <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+                    <p className="mt-2.5 text-sm sm:text-base text-[#eef0f5] leading-relaxed">
                       {service.solution}
                     </p>
                   </div>
@@ -91,18 +88,19 @@ export default function Services() {
 
                 {/* Benefits & Use Cases */}
                 <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="rounded-2xl bg-slate-900/50 border border-slate-800 p-6">
-                    <h3 className="text-sm font-semibold uppercase tracking-wider text-emerald-300">
-                      Key Benefits
+                  <div className="rounded-xl bg-[#151923] border border-[#eef0f5]/8 p-5 sm:p-6">
+                    <h3 className="text-sm font-medium text-[#eef0f5]">
+                      Key benefits
                     </h3>
-                    <ul className="mt-4 space-y-3">
+                    <ul className="mt-4 space-y-2.5">
                       {service.benefits.map((benefit) => (
                         <li
                           key={benefit}
-                          className="flex items-start gap-2.5 text-sm text-slate-300"
+                          className="flex items-start gap-2.5 text-sm text-[#a3a9b8]"
                         >
                           <Check
-                            className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"
+                            className="w-4 h-4 text-[#34b27b] shrink-0 mt-0.5"
+                            strokeWidth={1.5}
                             aria-hidden="true"
                           />
                           <span>{benefit}</span>
@@ -111,18 +109,19 @@ export default function Services() {
                     </ul>
                   </div>
 
-                  <div className="rounded-2xl bg-slate-900/50 border border-slate-800 p-6">
-                    <h3 className="text-sm font-semibold uppercase tracking-wider text-blue-300">
-                      Practical Use Cases
+                  <div className="rounded-xl bg-[#151923] border border-[#eef0f5]/8 p-5 sm:p-6">
+                    <h3 className="text-sm font-medium text-[#eef0f5]">
+                      Practical use cases
                     </h3>
-                    <ul className="mt-4 space-y-3">
+                    <ul className="mt-4 space-y-2.5">
                       {service.useCases.map((useCase) => (
                         <li
                           key={useCase}
-                          className="flex items-start gap-2.5 text-sm text-slate-300"
+                          className="flex items-start gap-2.5 text-sm text-[#a3a9b8]"
                         >
                           <Check
-                            className="w-4 h-4 text-blue-400 shrink-0 mt-0.5"
+                            className="w-4 h-4 text-[#7a8296] shrink-0 mt-0.5"
+                            strokeWidth={1.5}
                             aria-hidden="true"
                           />
                           <span>{useCase}</span>
@@ -138,7 +137,7 @@ export default function Services() {
       </section>
 
       <CTA
-        headline="Not Sure Which Automation Fits Best?"
+        headline="Not sure which automation fits best?"
         description="Book a free demo and we will walk through how these workflows can be combined for your business."
       />
     </>

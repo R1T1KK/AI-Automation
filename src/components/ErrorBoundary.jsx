@@ -15,32 +15,32 @@ export default class ErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#050814] text-slate-100 flex items-center justify-center px-4">
-          <div className="glass-panel rounded-3xl p-8 max-w-md w-full text-center">
-            <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-400 mx-auto">
-              <AlertTriangle className="w-6 h-6" aria-hidden="true" />
+        <div className="min-h-screen bg-[#090b10] text-[#eef0f5] flex items-center justify-center px-4">
+          <div className="surface-card rounded-2xl p-8 max-w-md w-full text-center">
+            <div className="w-10 h-10 rounded-lg bg-[#191e2a] border border-[#eef0f5]/10 flex items-center justify-center text-[#a3a9b8] mx-auto">
+              <AlertTriangle className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
             </div>
-            <h1 className="mt-5 text-xl font-bold text-white">
+            <h1 className="mt-5 text-xl font-medium text-[#eef0f5]">
               Something went wrong
             </h1>
-            <p className="mt-2.5 text-sm text-slate-400">
+            <p className="mt-2 text-sm text-[#a3a9b8]">
               An unexpected error occurred while loading this page.
             </p>
             <div className="mt-6 flex items-center justify-center gap-3">
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="btn-primary-gradient inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white cursor-pointer"
+                className="btn-primary inline-flex items-center gap-2 px-4 min-h-[44px] rounded-lg text-sm font-medium cursor-pointer"
               >
-                <RotateCcw className="w-4 h-4" aria-hidden="true" />
-                Reload Page
+                <RotateCcw className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                Reload page
               </button>
               <Link
                 to="/"
                 onClick={() => this.setState({ hasError: false })}
-                className="px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-200 bg-slate-900 border border-slate-700 hover:bg-slate-800"
+                className="btn-secondary inline-flex items-center px-4 min-h-[44px] rounded-lg text-sm font-medium"
               >
-                Go Home
+                Go home
               </Link>
             </div>
           </div>
@@ -51,4 +51,3 @@ export default class ErrorBoundary extends Component {
     return this.props.children;
   }
 }
-

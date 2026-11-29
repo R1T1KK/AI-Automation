@@ -3,40 +3,36 @@ import { ArrowRight } from 'lucide-react';
 import { FadeIn } from './MotionPrimitives';
 
 export default function CTA({
-  headline = 'Ready to Automate Your Business?',
-  description = 'See how AI chatbots, automated bookings, and smart CRM workflows can save your team hours every week.',
+  headline = 'Ready to automate your business enquiries?',
+  description = 'Book a free demo to see how WhatsApp chatbots, appointment scheduling, and Google Sheets CRM can fit your daily workflow.',
 }) {
   return (
-    <section className="py-20 sm:py-24">
+    <section className="py-16 sm:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <FadeIn>
-          <div className="relative overflow-hidden rounded-3xl glass-panel p-8 sm:p-12 lg:p-16 text-center border border-slate-700/60">
-            <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-br from-violet-600/15 via-transparent to-blue-600/15"
-              aria-hidden="true"
-            />
-            <div className="relative max-w-2xl mx-auto">
-              <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          <div className="surface-card rounded-2xl p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="max-w-2xl">
+              <h2 className="text-2xl sm:text-3xl font-medium text-[#eef0f5] tracking-tight">
                 {headline}
               </h2>
-              <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">
+              <p className="mt-3 text-sm sm:text-base text-[#a3a9b8] leading-relaxed">
                 {description}
               </p>
-              <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
-                <Link
-                  to="/contact?intent=demo"
-                  className="btn-primary-gradient inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-white"
-                >
-                  Book a Free Demo
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-slate-100 bg-slate-900/80 border border-slate-700/80 hover:border-violet-500/50 hover:bg-slate-800/80 transition-colors"
-                >
-                  Contact Us
-                </Link>
-              </div>
+            </div>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+              <Link
+                to="/contact?intent=demo"
+                className="btn-primary inline-flex items-center justify-center gap-2 px-5 min-h-[46px] rounded-lg text-sm font-medium"
+              >
+                Book a Free Demo
+                <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+              </Link>
+              <Link
+                to="/contact"
+                className="btn-secondary inline-flex items-center justify-center px-5 min-h-[46px] rounded-lg text-sm font-medium"
+              >
+                Contact Us
+              </Link>
             </div>
           </div>
         </FadeIn>
@@ -44,4 +40,3 @@ export default function CTA({
     </section>
   );
 }
-

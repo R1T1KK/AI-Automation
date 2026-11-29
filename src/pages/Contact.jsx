@@ -104,7 +104,8 @@ export default function Contact() {
     if (payloadSignature === lastSubmittedHash) {
       setSubmitState({
         status: 'error',
-        feedback: 'This enquiry was already submitted. Please edit your message to send another.',
+        feedback:
+          'This enquiry was already submitted. Please edit your message to send another.',
       });
       return;
     }
@@ -150,7 +151,7 @@ export default function Contact() {
       setSubmitState({
         status: 'success',
         feedback:
-          'Thank you! Your enquiry has been recorded and our team will reach out shortly.',
+          'Thank you. Your enquiry has been recorded and our team will reach out shortly.',
       });
       setFormData({
         name: '',
@@ -183,19 +184,17 @@ export default function Contact() {
         description="Book a free AI automation demo or send us an enquiry for your local business."
       />
 
-      <section className="pt-16 pb-12 sm:pt-20 sm:pb-16 bg-subtle-grid border-b border-slate-800/60">
+      <section className="pt-14 pb-12 sm:pt-20 sm:pb-16 border-b border-[#eef0f5]/8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn>
             <div className="max-w-3xl">
-              <p className="text-xs font-semibold uppercase tracking-widest text-violet-400">
-                Contact Us
-              </p>
-              <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold text-white">
-                {isDemoIntent ? 'Book a Free AI Demo' : 'Let’s Automate Your Workflow'}
+              <p className="text-sm font-medium text-[#34b27b]">Contact us</p>
+              <h1 className="mt-2.5 text-3xl sm:text-5xl font-medium text-[#eef0f5]">
+                {isDemoIntent ? 'Book a Free AI Demo' : 'Let’s automate your workflow'}
               </h1>
-              <p className="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed">
+              <p className="mt-4 text-base sm:text-lg text-[#a3a9b8] leading-relaxed">
                 Tell us about your business and what you would like to automate. We will
-                walk you through a practical solution tailored to your operations.
+                walk you through a practical setup tailored to your operations.
               </p>
             </div>
           </FadeIn>
@@ -204,13 +203,13 @@ export default function Contact() {
 
       <section className="py-16 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Contact Form */}
             <FadeIn className="lg:col-span-7">
               <form
                 onSubmit={handleSubmit}
                 noValidate
-                className="glass-panel rounded-3xl p-7 sm:p-10 space-y-6"
+                className="surface-card rounded-2xl p-6 sm:p-8 lg:p-10 space-y-5"
               >
                 {/* Honeypot anti-spam field */}
                 <div className="hidden" aria-hidden="true">
@@ -226,11 +225,11 @@ export default function Contact() {
                   />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label
                       htmlFor="name"
-                      className="block text-sm font-medium text-slate-200 mb-2"
+                      className="block text-sm font-medium text-[#eef0f5] mb-2"
                     >
                       Name *
                     </label>
@@ -243,10 +242,10 @@ export default function Contact() {
                       aria-invalid={Boolean(errors.name)}
                       aria-describedby={errors.name ? 'name-error' : undefined}
                       placeholder="Your full name"
-                      className="w-full rounded-xl bg-slate-900/80 border border-slate-700/80 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-violet-500"
+                      className="w-full min-h-[44px] rounded-lg bg-[#090b10] border border-[#eef0f5]/12 px-3.5 text-sm text-[#eef0f5] placeholder-[#7a8296] focus:outline-none focus:border-[#34b27b]"
                     />
                     {errors.name && (
-                      <p id="name-error" className="mt-1.5 text-xs text-rose-400">
+                      <p id="name-error" className="mt-1.5 text-xs text-[#e5484d]">
                         {errors.name}
                       </p>
                     )}
@@ -255,7 +254,7 @@ export default function Contact() {
                   <div>
                     <label
                       htmlFor="businessName"
-                      className="block text-sm font-medium text-slate-200 mb-2"
+                      className="block text-sm font-medium text-[#eef0f5] mb-2"
                     >
                       Business Name *
                     </label>
@@ -270,12 +269,12 @@ export default function Contact() {
                         errors.businessName ? 'businessName-error' : undefined
                       }
                       placeholder="Your business or shop name"
-                      className="w-full rounded-xl bg-slate-900/80 border border-slate-700/80 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-violet-500"
+                      className="w-full min-h-[44px] rounded-lg bg-[#090b10] border border-[#eef0f5]/12 px-3.5 text-sm text-[#eef0f5] placeholder-[#7a8296] focus:outline-none focus:border-[#34b27b]"
                     />
                     {errors.businessName && (
                       <p
                         id="businessName-error"
-                        className="mt-1.5 text-xs text-rose-400"
+                        className="mt-1.5 text-xs text-[#e5484d]"
                       >
                         {errors.businessName}
                       </p>
@@ -283,11 +282,11 @@ export default function Contact() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label
                       htmlFor="email"
-                      className="block text-sm font-medium text-slate-200 mb-2"
+                      className="block text-sm font-medium text-[#eef0f5] mb-2"
                     >
                       Email *
                     </label>
@@ -300,10 +299,10 @@ export default function Contact() {
                       aria-invalid={Boolean(errors.email)}
                       aria-describedby={errors.email ? 'email-error' : undefined}
                       placeholder="you@business.com"
-                      className="w-full rounded-xl bg-slate-900/80 border border-slate-700/80 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-violet-500"
+                      className="w-full min-h-[44px] rounded-lg bg-[#090b10] border border-[#eef0f5]/12 px-3.5 text-sm text-[#eef0f5] placeholder-[#7a8296] focus:outline-none focus:border-[#34b27b]"
                     />
                     {errors.email && (
-                      <p id="email-error" className="mt-1.5 text-xs text-rose-400">
+                      <p id="email-error" className="mt-1.5 text-xs text-[#e5484d]">
                         {errors.email}
                       </p>
                     )}
@@ -312,7 +311,7 @@ export default function Contact() {
                   <div>
                     <label
                       htmlFor="phone"
-                      className="block text-sm font-medium text-slate-200 mb-2"
+                      className="block text-sm font-medium text-[#eef0f5] mb-2"
                     >
                       WhatsApp Number *
                     </label>
@@ -325,10 +324,10 @@ export default function Contact() {
                       aria-invalid={Boolean(errors.phone)}
                       aria-describedby={errors.phone ? 'phone-error' : undefined}
                       placeholder="Your WhatsApp / phone number"
-                      className="w-full rounded-xl bg-slate-900/80 border border-slate-700/80 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-violet-500"
+                      className="w-full min-h-[44px] rounded-lg bg-[#090b10] border border-[#eef0f5]/12 px-3.5 text-sm text-[#eef0f5] placeholder-[#7a8296] focus:outline-none focus:border-[#34b27b]"
                     />
                     {errors.phone && (
-                      <p id="phone-error" className="mt-1.5 text-xs text-rose-400">
+                      <p id="phone-error" className="mt-1.5 text-xs text-[#e5484d]">
                         {errors.phone}
                       </p>
                     )}
@@ -338,7 +337,7 @@ export default function Contact() {
                 <div>
                   <label
                     htmlFor="serviceRequired"
-                    className="block text-sm font-medium text-slate-200 mb-2"
+                    className="block text-sm font-medium text-[#eef0f5] mb-2"
                   >
                     Service Required *
                   </label>
@@ -351,7 +350,7 @@ export default function Contact() {
                     aria-describedby={
                       errors.serviceRequired ? 'service-error' : undefined
                     }
-                    className="w-full rounded-xl bg-slate-900/80 border border-slate-700/80 px-4 py-3 text-sm text-white focus:outline-none focus:border-violet-500"
+                    className="w-full min-h-[44px] rounded-lg bg-[#090b10] border border-[#eef0f5]/12 px-3.5 text-sm text-[#eef0f5] focus:outline-none focus:border-[#34b27b]"
                   >
                     <option value="">Select a service</option>
                     <option value="Free AI Demo">Free AI Demo</option>
@@ -365,7 +364,7 @@ export default function Contact() {
                     </option>
                   </select>
                   {errors.serviceRequired && (
-                    <p id="service-error" className="mt-1.5 text-xs text-rose-400">
+                    <p id="service-error" className="mt-1.5 text-xs text-[#e5484d]">
                       {errors.serviceRequired}
                     </p>
                   )}
@@ -374,7 +373,7 @@ export default function Contact() {
                 <div>
                   <label
                     htmlFor="message"
-                    className="block text-sm font-medium text-slate-200 mb-2"
+                    className="block text-sm font-medium text-[#eef0f5] mb-2"
                   >
                     Message *
                   </label>
@@ -386,11 +385,11 @@ export default function Contact() {
                     onChange={handleChange}
                     aria-invalid={Boolean(errors.message)}
                     aria-describedby={errors.message ? 'message-error' : undefined}
-                    placeholder="Share a quick overview of your business and what you'd like to automate..."
-                    className="w-full rounded-xl bg-slate-900/80 border border-slate-700/80 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-violet-500"
+                    placeholder="Share a quick overview of your business and what you want to automate"
+                    className="w-full rounded-lg bg-[#090b10] border border-[#eef0f5]/12 px-3.5 py-3 text-sm text-[#eef0f5] placeholder-[#7a8296] focus:outline-none focus:border-[#34b27b]"
                   />
                   {errors.message && (
-                    <p id="message-error" className="mt-1.5 text-xs text-rose-400">
+                    <p id="message-error" className="mt-1.5 text-xs text-[#e5484d]">
                       {errors.message}
                     </p>
                   )}
@@ -399,9 +398,13 @@ export default function Contact() {
                 {submitState.status === 'success' && (
                   <div
                     role="status"
-                    className="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-4 flex items-start gap-3 text-sm text-emerald-300"
+                    className="rounded-lg bg-[#34b27b]/10 border border-[#34b27b]/30 p-4 flex items-start gap-3 text-sm text-[#eef0f5]"
                   >
-                    <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
+                    <CheckCircle2
+                      className="w-5 h-5 text-[#34b27b] shrink-0 mt-0.5"
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                    />
                     <p>{submitState.feedback}</p>
                   </div>
                 )}
@@ -409,9 +412,13 @@ export default function Contact() {
                 {submitState.status === 'error' && (
                   <div
                     role="alert"
-                    className="rounded-xl bg-amber-500/10 border border-amber-500/30 p-4 flex items-start gap-3 text-sm text-amber-200"
+                    className="rounded-lg bg-[#e5484d]/10 border border-[#e5484d]/30 p-4 flex items-start gap-3 text-sm text-[#eef0f5]"
                   >
-                    <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
+                    <AlertCircle
+                      className="w-5 h-5 text-[#e5484d] shrink-0 mt-0.5"
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                    />
                     <p>{submitState.feedback}</p>
                   </div>
                 )}
@@ -419,26 +426,26 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={submitState.status === 'submitting'}
-                  className="btn-primary-gradient w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-semibold text-white disabled:opacity-60 cursor-pointer"
+                  className="btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 min-h-[46px] rounded-lg text-sm font-medium disabled:opacity-60 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#34b27b]"
                 >
-                  {submitState.status === 'submitting' ? 'Sending...' : 'Send Enquiry'}
-                  <Send className="w-4 h-4" aria-hidden="true" />
+                  {submitState.status === 'submitting' ? 'Sending...' : 'Send enquiry'}
+                  <Send className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                 </button>
               </form>
             </FadeIn>
 
             {/* WhatsApp & Direct Contact */}
-            <FadeIn delay={0.1} className="lg:col-span-5 space-y-6">
-              <div className="glass-panel rounded-3xl p-7 sm:p-8">
-                <div className="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400">
-                  <MessageCircle className="w-5 h-5" aria-hidden="true" />
+            <FadeIn delay={0.08} className="lg:col-span-5 space-y-6">
+              <div className="surface-card rounded-2xl p-6 sm:p-8">
+                <div className="w-10 h-10 rounded-lg bg-[#191e2a] border border-[#eef0f5]/10 flex items-center justify-center text-[#34b27b]">
+                  <MessageCircle className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
                 </div>
-                <h2 className="mt-5 text-xl font-bold text-white">
+                <h2 className="mt-4 text-xl font-medium text-[#eef0f5]">
                   Connect on WhatsApp
                 </h2>
-                <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
+                <p className="mt-2 text-sm text-[#a3a9b8] leading-relaxed">
                   Prefer messaging directly? Start a WhatsApp conversation to discuss your
-                  business automation requirements or schedule a demo.
+                  automation requirements or schedule a demo.
                 </p>
 
                 {whatsappUrl ? (
@@ -449,45 +456,45 @@ export default function Contact() {
                     onClick={() =>
                       trackCtaClick('whatsapp_cta_click', 'Contact Page')
                     }
-                    className="mt-6 w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors"
+                    className="mt-6 w-full inline-flex items-center justify-center gap-2 px-5 min-h-[48px] rounded-lg text-sm font-medium bg-[#34b27b] hover:bg-[#3cc489] text-[#090b10] transition-colors duration-150"
                   >
-                    <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                    <MessageCircle className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                     Chat on WhatsApp
                   </a>
                 ) : (
-                  <div className="mt-6 rounded-xl bg-slate-900/80 border border-slate-800 p-4 text-xs text-slate-400">
+                  <div className="mt-6 rounded-lg bg-[#0d1017] border border-[#eef0f5]/8 p-4 text-xs text-[#7a8296]">
                     WhatsApp number not configured yet. Add your number in{' '}
-                    <code className="text-slate-200">src/data/siteConfig.js</code> to
+                    <code className="text-[#eef0f5]">src/data/siteConfig.js</code> to
                     activate the direct WhatsApp button.
                   </div>
                 )}
               </div>
 
-              <div className="glass-panel rounded-3xl p-7 sm:p-8 space-y-4">
-                <h3 className="text-base font-semibold text-white">Direct Details</h3>
+              <div className="surface-card rounded-2xl p-6 sm:p-8 space-y-4">
+                <h3 className="text-base font-medium text-[#eef0f5]">Direct details</h3>
                 {email ? (
-                  <div className="flex items-center gap-3 text-sm text-slate-300">
-                    <Mail className="w-4 h-4 text-violet-400 shrink-0" aria-hidden="true" />
-                    <a href={`mailto:${email}`} className="hover:text-white">
+                  <div className="flex items-center gap-3 text-sm text-[#a3a9b8]">
+                    <Mail className="w-4 h-4 text-[#7a8296] shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                    <a href={`mailto:${email}`} className="hover:text-[#eef0f5]">
                       {email}
                     </a>
                   </div>
                 ) : (
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-[#7a8296]">
                     Email placeholder — configure in{' '}
-                    <code className="text-slate-200">src/data/siteConfig.js</code>
+                    <code className="text-[#eef0f5]">src/data/siteConfig.js</code>
                   </p>
                 )}
 
                 {phoneDisplay ? (
-                  <div className="flex items-center gap-3 text-sm text-slate-300">
-                    <Phone className="w-4 h-4 text-violet-400 shrink-0" aria-hidden="true" />
+                  <div className="flex items-center gap-3 text-sm text-[#a3a9b8]">
+                    <Phone className="w-4 h-4 text-[#7a8296] shrink-0" strokeWidth={1.5} aria-hidden="true" />
                     <span>{phoneDisplay}</span>
                   </div>
                 ) : (
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-[#7a8296]">
                     Phone placeholder — configure in{' '}
-                    <code className="text-slate-200">src/data/siteConfig.js</code>
+                    <code className="text-[#eef0f5]">src/data/siteConfig.js</code>
                   </p>
                 )}
               </div>
