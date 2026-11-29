@@ -17,5 +17,22 @@ export const siteConfig = {
     // Set your form submission endpoint (e.g. Formspree, Web3Forms, or custom API URL)
     formEndpoint: '',
   },
+  analytics: {
+    // Enable only when a real analytics script is loaded and user consent is granted
+    enabled: false,
+    hasConsent: false,
+  },
 };
+
+/**
+ * Fires an analytics event only when analytics is enabled and consent is granted.
+ */
+export function trackCtaClick(eventName, label) {
+  if (!siteConfig.analytics.enabled || !siteConfig.analytics.hasConsent) {
+    return;
+  }
+  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+    window.gtag('event', eventName, { event_label: label });
+  }
+}
 

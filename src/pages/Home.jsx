@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import PageHead from '../components/PageHead';
 import Hero from '../components/Hero';
+import LiveDemoSection from '../components/LiveDemoSection';
 import ServiceCard from '../components/ServiceCard';
 import CTA from '../components/CTA';
 import IconMapper from '../components/IconMapper';
@@ -232,6 +233,9 @@ export default function Home() {
           </StaggerGrid>
         </div>
       </section>
+
+      {/* Live Interactive AI Automation Demo */}
+      <LiveDemoSection />
 
       {/* 4. Industry Solutions */}
       <section className="py-20 sm:py-24 border-t border-slate-800/60">
