@@ -237,7 +237,7 @@ export default function Contact() {
                       htmlFor="phone"
                       className="block text-sm font-medium text-slate-200 mb-2"
                     >
-                      Phone *
+                      WhatsApp Number *
                     </label>
                     <input
                       id="phone"
@@ -245,11 +245,15 @@ export default function Contact() {
                       type="tel"
                       value={formData.phone}
                       onChange={handleChange}
-                      placeholder="Your phone / WhatsApp number"
+                      aria-invalid={Boolean(errors.phone)}
+                      aria-describedby={errors.phone ? 'phone-error' : undefined}
+                      placeholder="Your WhatsApp / phone number"
                       className="w-full rounded-xl bg-slate-900/80 border border-slate-700/80 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-violet-500"
                     />
                     {errors.phone && (
-                      <p className="mt-1.5 text-xs text-rose-400">{errors.phone}</p>
+                      <p id="phone-error" className="mt-1.5 text-xs text-rose-400">
+                        {errors.phone}
+                      </p>
                     )}
                   </div>
                 </div>

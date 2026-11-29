@@ -23,6 +23,29 @@ import { projects } from '../data/projects';
 import { pricingConfig } from '../data/pricing';
 import { faqs } from '../data/faq';
 
+const problemSolutions = [
+  {
+    problem: 'Missed enquiries after hours or during peak rush',
+    solution:
+      'WhatsApp AI Chatbots reply instantly 24/7, answer FAQs, and capture customer details.',
+  },
+  {
+    problem: 'Endless phone calls and manual appointment scheduling',
+    solution:
+      'Appointment Automation lets customers check open slots and confirm bookings automatically.',
+  },
+  {
+    problem: 'Scattered chat orders and manual data entry errors',
+    solution:
+      'Order Management captures structured items and logs every order automatically.',
+  },
+  {
+    problem: 'Lost leads buried in chat history or paper notebooks',
+    solution:
+      'Google Sheets CRM syncs every enquiry, booking, and follow-up status in real time.',
+  },
+];
+
 const benefits = [
   {
     title: '24/7 Customer Assistance',
@@ -90,6 +113,51 @@ export default function Home() {
 
       {/* 1. Hero Section */}
       <Hero />
+
+      {/* Problems & Solutions Section */}
+      <section className="py-16 sm:py-20 border-t border-slate-800/60 bg-[#070b18]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <FadeIn>
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-widest text-violet-400">
+                Common Bottlenecks
+              </p>
+              <h2 className="mt-2.5 text-3xl sm:text-4xl font-bold text-white">
+                Manual Operations Slow Down Growth
+              </h2>
+              <p className="mt-3 text-slate-400 text-base">
+                See how practical AI automation replaces repetitive daily tasks with reliable
+                workflows.
+              </p>
+            </div>
+          </FadeIn>
+
+          <StaggerGrid className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
+            {problemSolutions.map((item) => (
+              <StaggerItem key={item.problem}>
+                <div className="glass-panel rounded-2xl p-6 h-full flex flex-col justify-between gap-4">
+                  <div>
+                    <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-rose-300 bg-rose-500/10 border border-rose-500/20 px-2.5 py-1 rounded-md">
+                      The Problem
+                    </span>
+                    <p className="mt-2.5 text-base font-semibold text-white">
+                      {item.problem}
+                    </p>
+                  </div>
+                  <div className="pt-4 border-t border-slate-800/80">
+                    <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-md">
+                      Our Automation
+                    </span>
+                    <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
+                      {item.solution}
+                    </p>
+                  </div>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerGrid>
+        </div>
+      </section>
 
       {/* 2. Benefits Section */}
       <section className="py-16 sm:py-20 border-t border-slate-800/60">
@@ -472,3 +540,4 @@ export default function Home() {
     </>
   );
 }
+

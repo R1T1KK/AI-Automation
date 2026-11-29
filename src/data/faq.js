@@ -30,3 +30,4 @@ export const faqs = [
       'After launch, we help monitor initial performance, refine responses based on real customer questions, and provide technical support for updates or workflow adjustments.',
   },
 ];
+

@@ -29,3 +29,4 @@ export default function IconMapper({ name, className = 'w-5 h-5' }) {
   const IconComponent = iconMap[name] || Sparkles;
   return <IconComponent className={className} aria-hidden="true" />;
 }
+

@@ -10,6 +10,14 @@ export const projects = [
     status: 'Completed Implementation',
     description:
       'An AI-powered WhatsApp booking solution integrated with an AC service business website to streamline customer enquiries and service bookings.',
+    businessUseCase:
+      'AC service and repair businesses handle frequent seasonal enquiries where customers need quick responses on service types, technician availability, and visit scheduling. Fair Aircon needed a way to capture website visitors and WhatsApp enquiries in a single structured booking workflow without manual back-and-forth.',
+    technology: [
+      'WhatsApp AI Chatbot Workflow',
+      'Website Booking Integration',
+      'Automated Enquiry & Slot Capture',
+      'Google Sheets Record Sync',
+    ],
     features: [
       'WhatsApp AI chatbot',
       'Customer enquiry handling',

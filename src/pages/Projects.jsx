@@ -1,5 +1,12 @@
 import { Link } from 'react-router-dom';
-import { Check, ArrowRight, Image as ImageIcon, ExternalLink } from 'lucide-react';
+import {
+  Check,
+  ArrowRight,
+  Image as ImageIcon,
+  ExternalLink,
+  Cpu,
+  Briefcase,
+} from 'lucide-react';
 import PageHead from '../components/PageHead';
 import CTA from '../components/CTA';
 import { FadeIn } from '../components/MotionPrimitives';
@@ -54,7 +61,21 @@ export default function Projects() {
                 </p>
 
                 <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-                  <div className="lg:col-span-6 space-y-6">
+                  <div className="lg:col-span-7 space-y-7">
+                    {/* Business Use Case */}
+                    {project.businessUseCase && (
+                      <div className="rounded-2xl bg-slate-900/60 border border-slate-800 p-6">
+                        <h3 className="text-sm font-semibold uppercase tracking-wider text-violet-300 flex items-center gap-2">
+                          <Briefcase className="w-4 h-4" aria-hidden="true" />
+                          Business Use Case
+                        </h3>
+                        <p className="mt-3 text-sm text-slate-300 leading-relaxed">
+                          {project.businessUseCase}
+                        </p>
+                      </div>
+                    )}
+
+                    {/* Features */}
                     <div>
                       <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-200">
                         Key Features Implemented
@@ -75,6 +96,27 @@ export default function Projects() {
                       </div>
                     </div>
 
+                    {/* Technology */}
+                    {project.technology && (
+                      <div>
+                        <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-200 flex items-center gap-2">
+                          <Cpu className="w-4 h-4 text-violet-400" aria-hidden="true" />
+                          Technology & Architecture
+                        </h3>
+                        <div className="mt-3 flex flex-wrap gap-2.5">
+                          {project.technology.map((tech) => (
+                            <span
+                              key={tech}
+                              className="text-xs font-medium text-slate-200 bg-slate-900/80 border border-slate-700/80 px-3.5 py-2 rounded-lg"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Workflow Highlights */}
                     <div>
                       <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-200">
                         Workflow Highlights
@@ -122,11 +164,11 @@ export default function Projects() {
                   </div>
 
                   {/* Screenshot Placeholders */}
-                  <div className="lg:col-span-6 grid grid-cols-1 gap-4">
+                  <div className="lg:col-span-5 grid grid-cols-1 gap-4 content-start">
                     {project.screenshots.map((shot) => (
                       <div
                         key={shot.label}
-                        className="rounded-2xl bg-slate-900/80 border border-dashed border-slate-700/80 p-8 flex flex-col items-center justify-center text-center min-h-[180px]"
+                        className="rounded-2xl bg-slate-900/80 border border-dashed border-slate-700/80 p-8 flex flex-col items-center justify-center text-center min-h-[190px]"
                       >
                         <div className="w-11 h-11 rounded-xl bg-slate-800 flex items-center justify-center text-slate-400">
                           <ImageIcon className="w-5 h-5" aria-hidden="true" />
