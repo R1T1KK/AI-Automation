@@ -755,11 +755,11 @@ export default function LiveDemoSection() {
 
               <div className="mt-5 flex flex-col sm:flex-row gap-3">
                 <Link
-                  to="/contact?intent=demo"
-                  onClick={() => trackCtaClick('demo_cta_click', 'Live Demo Section')}
+                  to="/contact"
+                  onClick={() => trackCtaClick('contact_cta_click', 'Live Demo Section')}
                   className="btn-primary flex-1 inline-flex items-center justify-center gap-2 px-5 min-h-[46px] rounded-lg text-sm font-medium"
                 >
-                  Book a Free Demo
+                  Get Started
                   <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                 </Link>
 

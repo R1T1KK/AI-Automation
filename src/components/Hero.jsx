@@ -28,10 +28,10 @@ export default function Hero() {
 
             <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <Link
-                to="/contact?intent=demo"
+                to="/contact"
                 className="btn-primary inline-flex items-center justify-center gap-2 px-5 min-h-[46px] rounded-lg text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#34b27b]"
               >
-                Book a Free Demo
+                Get Started
                 <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
               </Link>
               <Link

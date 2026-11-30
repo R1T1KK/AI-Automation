@@ -24,7 +24,7 @@ export const pricingConfig = {
         'Google Sheets enquiry logging',
         'Basic launch support',
       ],
-      ctaText: 'Book a Free Demo',
+      ctaText: 'Get Started',
     },
     {
       id: 'growth',
@@ -44,7 +44,7 @@ export const pricingConfig = {
         'Website CTA & WhatsApp integration',
         'Priority technical support',
       ],
-      ctaText: 'Book a Free Demo',
+      ctaText: 'Get Started',
     },
     {
       id: 'premium',

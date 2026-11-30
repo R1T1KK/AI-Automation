@@ -70,10 +70,10 @@ export default function Navbar() {
           {/* Desktop Primary CTA */}
           <div className="hidden lg:flex items-center">
             <Link
-              to="/contact?intent=demo"
+              to="/contact"
               className="btn-primary inline-flex items-center justify-center px-4 h-9 rounded-lg text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#34b27b]"
             >
-              Book a Free Demo
+              Get Started
             </Link>
           </div>
 
@@ -117,11 +117,11 @@ export default function Navbar() {
             ))}
             <div className="pt-3 mt-3 border-t border-[#eef0f5]/8">
               <Link
-                to="/contact?intent=demo"
+                to="/contact"
                 onClick={() => setMobileOpen(false)}
                 className="btn-primary w-full inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg text-sm font-medium"
               >
-                Book a Free Demo
+                Get Started
               </Link>
             </div>
           </nav>

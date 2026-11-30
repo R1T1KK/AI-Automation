@@ -31,10 +31,8 @@ export default function Contact() {
     businessName: '',
     email: '',
     phone: '',
-    serviceRequired: initialService || (isDemoIntent ? 'Free AI Demo' : ''),
-    message: isDemoIntent
-      ? 'I would like to book a free AI demo to see how automation can work for my business.'
-      : '',
+    serviceRequired: initialService || '',
+    message: '',
     // Honeypot field for bot detection
     companyWebsite: '',
   });
@@ -158,7 +156,7 @@ export default function Contact() {
         businessName: '',
         email: '',
         phone: '',
-        serviceRequired: isDemoIntent ? 'Free AI Demo' : '',
+        serviceRequired: '',
         message: '',
         companyWebsite: '',
       });
@@ -190,7 +188,7 @@ export default function Contact() {
             <div className="max-w-3xl">
               <p className="text-sm font-medium text-[#34b27b]">Contact us</p>
               <h1 className="mt-2.5 text-3xl sm:text-5xl font-medium text-[#eef0f5]">
-                {isDemoIntent ? 'Book a Free AI Demo' : 'Let’s automate your workflow'}
+                Let’s automate your workflow
               </h1>
               <p className="mt-4 text-base sm:text-lg text-[#a3a9b8] leading-relaxed">
                 Tell us about your business and what you would like to automate. We will
@@ -353,7 +351,6 @@ export default function Contact() {
                     className="w-full min-h-[44px] rounded-lg bg-[#090b10] border border-[#eef0f5]/12 px-3.5 text-sm text-[#eef0f5] focus:outline-none focus:border-[#34b27b]"
                   >
                     <option value="">Select a service</option>
-                    <option value="Free AI Demo">Free AI Demo</option>
                     {services.map((s) => (
                       <option key={s.id} value={s.title}>
                         {s.title}

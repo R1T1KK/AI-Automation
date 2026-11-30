@@ -53,7 +53,7 @@ export default function Solutions() {
                     </p>
                     <div className="mt-6">
                       <Link
-                        to="/contact?intent=demo"
+                        to="/contact"
                         className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-medium text-[#eef0f5] hover:text-[#34b27b] transition-colors duration-150"
                       >
                         Discuss a {item.industry} workflow

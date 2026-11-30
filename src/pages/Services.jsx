@@ -138,7 +138,7 @@ export default function Services() {
 
       <CTA
         headline="Not sure which automation fits best?"
-        description="Book a free demo and we will walk through how these workflows can be combined for your business."
+        description="Get in touch and we will walk through how these workflows can be combined for your business."
       />
     </>
   );

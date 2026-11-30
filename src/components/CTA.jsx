@@ -4,7 +4,7 @@ import { FadeIn } from './MotionPrimitives';
 
 export default function CTA({
   headline = 'Ready to automate your business enquiries?',
-  description = 'Book a free demo to see how WhatsApp chatbots, appointment scheduling, and Google Sheets CRM can fit your daily workflow.',
+  description = 'Get in touch to see how WhatsApp chatbots, appointment scheduling, and Google Sheets CRM can fit your daily workflow.',
 }) {
   return (
     <section className="py-16 sm:py-24">
@@ -21,17 +21,17 @@ export default function CTA({
             </div>
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
               <Link
-                to="/contact?intent=demo"
+                to="/contact"
                 className="btn-primary inline-flex items-center justify-center gap-2 px-5 min-h-[46px] rounded-lg text-sm font-medium"
               >
-                Book a Free Demo
+                Contact Us
                 <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
               </Link>
               <Link
-                to="/contact"
+                to="/services"
                 className="btn-secondary inline-flex items-center justify-center px-5 min-h-[46px] rounded-lg text-sm font-medium"
               >
-                Contact Us
+                Explore Services
               </Link>
             </div>
           </div>

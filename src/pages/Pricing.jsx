@@ -86,7 +86,7 @@ export default function Pricing() {
                   </ul>
 
                   <Link
-                    to={pkg.ctaText === 'Contact Us' ? '/contact' : '/contact?intent=demo'}
+                    to="/contact"
                     className={`mt-8 w-full inline-flex items-center justify-center gap-2 px-5 min-h-[46px] rounded-lg text-sm font-medium ${
                       pkg.highlighted ? 'btn-primary' : 'btn-secondary'
                     }`}

@@ -13,7 +13,7 @@ export const siteConfig = {
     phoneDisplay: '',
     whatsappNumber: '',
     whatsappMessage:
-      'Hi, I would like to book a free demo for AI business automation.',
+      'Hi, I would like to know more about AI automation for my business.',
     // Server-side proxy endpoint (forwards securely to N8N_WEBHOOK_URL)
     formEndpoint: '/api/leads',
   },

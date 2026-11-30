@@ -102,10 +102,10 @@ export default function Footer() {
               )}
             </div>
             <Link
-              to="/contact?intent=demo"
+              to="/contact"
               className="mt-4 inline-flex items-center gap-1.5 min-h-[36px] text-sm font-medium text-[#eef0f5] hover:text-[#34b27b] transition-colors duration-150"
             >
-              Book a Free Demo
+              Contact Us
               <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
             </Link>
           </div>

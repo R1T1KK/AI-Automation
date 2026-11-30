@@ -144,7 +144,7 @@ export default function Projects() {
 
                     <div className="pt-2 flex flex-wrap items-center gap-3">
                       <Link
-                        to="/contact?intent=demo"
+                        to="/contact"
                         className="btn-primary inline-flex items-center gap-2 px-5 min-h-[46px] rounded-lg text-sm font-medium"
                       >
                         Build a similar system
