@@ -11,9 +11,8 @@ export const siteConfig = {
     // Set your real contact details below (e.g. 'hello@yourdomain.com', '919876543210')
     email: '',
     phoneDisplay: '',
-    whatsappNumber: '',
-    whatsappMessage:
-      'Hi, I would like to know more about AI automation for my business.',
+    whatsappNumber: '15551445098',
+    whatsappMessage: 'Hi, I need AC service',
     // Server-side proxy endpoint (forwards securely to N8N_WEBHOOK_URL)
     formEndpoint: '/api/leads',
   },

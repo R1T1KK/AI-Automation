@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import ErrorBoundary from './components/ErrorBoundary';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import WhatsAppFloatingButton from './components/WhatsAppFloatingButton';
 import Home from './pages/Home';
 import Services from './pages/Services';
 import Solutions from './pages/Solutions';
@@ -49,6 +50,7 @@ export default function App() {
             </Routes>
           </main>
           <Footer />
+          <WhatsAppFloatingButton />
         </div>
       </BrowserRouter>
     </ErrorBoundary>
